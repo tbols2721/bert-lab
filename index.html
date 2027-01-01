@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BERT Lab · Fill in the blank</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <strong><svg viewBox="0 0 44 34" aria-hidden="true"><path d="M10 2H3v30h7M34 2h7v30h-7" stroke="currentColor" stroke-width="4" fill="none"/><rect x="16" y="11" width="12" height="12" fill="currentColor"/></svg>BERT Lab</strong>
+  <span id="status">Connecting</span>
+  <button id="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C8 3 5 4 2 4v15c3-1 6-1 10 2 4-3 7-3 10-2V4c-3 0-6-1-10 2v15"/></svg>Guide</button>
+</header>
+<main>
+  <h1>Fill in the blank</h1>
+  <p id="hint">Replace a word with [MASK] and see what BERT predicts.</p>
+  <section class="editor" aria-label="Sentence editor">
+    <div class="field">
+      <div id="mirror" aria-hidden="true"></div>
+      <textarea id="text" aria-label="Sentence" aria-describedby="hint" maxlength="4096" spellcheck="false" rows="2">The cat sat on the [MASK].</textarea>
+    </div>
+    <div class="tools">
+      <button id="mask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>Insert mask</button>
+      <button id="example"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h3c5 0 8 14 13 14h4m-4-4 4 4-4 4M2 19h3c5 0 8-14 13-14h4m-4-4 4 4-4 4"/></svg>Try example</button>
+      <button id="predict">Predict<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></button>
+    </div>
+  </section>
+  <section aria-live="polite" aria-labelledby="results">
+    <div class="summary"><h2 id="results">Top predictions</h2><span id="count"></span></div>
+    <p id="message"></p><ol></ol>
+  </section>
+</main>
+<footer><span id="backend">Local BERT Lab</span><span id="dimensions">Connection pending</span></footer>
+<dialog aria-labelledby="guideTitle">
+  <button id="close" aria-label="Close guide">×</button>
+  <h2 id="guideTitle">How to use BERT Lab</h2>
+  <p>Select a word and click <b>Insert mask</b>, or type <b>[MASK]</b> once. Click <b>Predict</b> or press Ctrl/⌘ + Enter.</p>
+  <p>Try “She poured the coffee into a [MASK].” Then change “coffee” to “river water” and compare the rankings.</p>
+  <h3>Reading the scores</h3>
+  <p>BERT uses words on both sides of the blank. Each percentage is the probability of one token among the loaded vocabulary choices. The top five can add up to less than 100%. A high score doesn’t guarantee a true statement.</p>
+  <p>One token can be a word, punctuation or part of a word. A prefix of <b>##</b> joins that piece to the previous word. BERT ignores capitalization. The model’s token limit includes two boundary tokens.</p>
+  <h3>Running locally</h3>
+  <p>Your web requests stay on the local server. Real inference requires an explicit trusted checkpoint and vocabulary; CPU and CUDA modes are available. Synthetic demo scores are fixtures, not trained model predictions.</p>
+</dialog>
+</body>
+</html>
